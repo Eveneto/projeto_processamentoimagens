@@ -1,0 +1,417 @@
+{
+  "base": "D:\\xampp2\\htdocs\\3° VA\\data\\magnetic_tile",
+  "n_imagens": 784,
+  "n_normais": 392,
+  "n_defeitos": 392,
+  "n_regioes_treino": 9078,
+  "n_regioes_defeito": 879,
+  "configuracao": {
+    "tamanho": 256,
+    "roi_razao": 0.8,
+    "k_mediana": 3,
+    "sigma_gauss": 1.0,
+    "d0_frac": 0.012,
+    "largura_listras": 0.008,
+    "canny_sigma": 1.0,
+    "canny_baixo": 0.08,
+    "canny_alto": 0.2,
+    "k_desvio": 3.0,
+    "limiar_min": 0.06,
+    "usar_otsu": true,
+    "k_abertura": 1,
+    "k_fechamento": 5,
+    "area_min": 12,
+    "margem": 6,
+    "regra_area_min": 40.0,
+    "regra_contraste_min": 3.0
+  },
+  "hiperparametros": {
+    "knn_imagem": {
+      "k": 5,
+      "n_caracteristicas": 30
+    },
+    "knn_regioes": {
+      "k": 51
+    },
+    "limiares_decisao_finais": {
+      "imagem": 0.5977121009929334,
+      "regioes": 0.7400419532328945,
+      "fusao": 0.5382284532598001
+    },
+    "regras_limiares_por_fold": [
+      [
+        166.0,
+        -1.2
+      ],
+      [
+        162.0,
+        0.012
+      ],
+      [
+        162.0,
+        0.537
+      ],
+      [
+        114.0,
+        -0.026
+      ],
+      [
+        119.0,
+        0.187
+      ]
+    ],
+    "regras_limiar_final": [
+      165.0,
+      -0.035
+    ]
+  },
+  "caracteristicas_selecionadas_imagem": [
+    "seg_escore_max",
+    "seg_contraste_max",
+    "seg_grad_borda_maior",
+    "seg_area_max",
+    "seg_fracao_area",
+    "lbp_h1",
+    "lbp_h7",
+    "res_variancia",
+    "res_escuridao_p99",
+    "res_media",
+    "esp_entropia",
+    "res_desvio",
+    "int_entropia",
+    "esp_energia_media",
+    "esp_energia_baixa",
+    "res_escuridao_p999",
+    "int_desvio",
+    "int_variancia",
+    "esp_energia_alta",
+    "int_assimetria",
+    "glcm_correlacao",
+    "borda_densidade",
+    "glcm_contraste",
+    "int_media",
+    "borda_mag_desvio",
+    "res_entropia",
+    "borda_coerencia",
+    "lbp_h3",
+    "lbp_h8",
+    "glcm_entropia"
+  ],
+  "metricas_cv": {
+    "Regras (área x contraste)": {
+      "acuracia": 0.5982142857142857,
+      "precisao": 0.6084507042253521,
+      "revocacao": 0.5510204081632653,
+      "especificidade": 0.6454081632653061,
+      "f1": 0.5783132530120482,
+      "acuracia_balanceada": 0.5982142857142857,
+      "VP": 216,
+      "VN": 253,
+      "FP": 139,
+      "FN": 176,
+      "auc": null
+    },
+    "k-NN regiões": {
+      "acuracia": 0.7257653061224489,
+      "precisao": 0.7372654155495979,
+      "revocacao": 0.701530612244898,
+      "especificidade": 0.75,
+      "f1": 0.7189542483660131,
+      "acuracia_balanceada": 0.7257653061224489,
+      "VP": 275,
+      "VN": 294,
+      "FP": 98,
+      "FN": 117,
+      "auc": 0.7986093034152437
+    },
+    "k-NN imagem": {
+      "acuracia": 0.6785714285714286,
+      "precisao": 0.6912568306010929,
+      "revocacao": 0.6454081632653061,
+      "especificidade": 0.7117346938775511,
+      "f1": 0.6675461741424802,
+      "acuracia_balanceada": 0.6785714285714286,
+      "VP": 253,
+      "VN": 279,
+      "FP": 113,
+      "FN": 139,
+      "auc": 0.746765670553936
+    },
+    "Fusão (média)": {
+      "acuracia": 0.7219387755102041,
+      "precisao": 0.7132352941176471,
+      "revocacao": 0.7423469387755102,
+      "especificidade": 0.701530612244898,
+      "f1": 0.7274999999999998,
+      "acuracia_balanceada": 0.721938775510204,
+      "VP": 291,
+      "VN": 275,
+      "FP": 117,
+      "FN": 101,
+      "auc": 0.7999856830487297
+    }
+  },
+  "por_classe": {
+    "Regras (área x contraste)": {
+      "desgaste (fray)": {
+        "n": 32,
+        "taxa_acerto": 0.6875
+      },
+      "irregularidade (uneven)": {
+        "n": 103,
+        "taxa_acerto": 0.6213592233009708
+      },
+      "normal": {
+        "n": 392,
+        "taxa_acerto": 0.6454081632653061
+      },
+      "porosidade (blowhole)": {
+        "n": 115,
+        "taxa_acerto": 0.46956521739130436
+      },
+      "quebra (break)": {
+        "n": 85,
+        "taxa_acerto": 0.5294117647058824
+      },
+      "trinca (crack)": {
+        "n": 57,
+        "taxa_acerto": 0.543859649122807
+      }
+    },
+    "k-NN regiões": {
+      "desgaste (fray)": {
+        "n": 32,
+        "taxa_acerto": 0.90625
+      },
+      "irregularidade (uneven)": {
+        "n": 103,
+        "taxa_acerto": 0.4563106796116505
+      },
+      "normal": {
+        "n": 392,
+        "taxa_acerto": 0.75
+      },
+      "porosidade (blowhole)": {
+        "n": 115,
+        "taxa_acerto": 0.8347826086956521
+      },
+      "quebra (break)": {
+        "n": 85,
+        "taxa_acerto": 0.8117647058823529
+      },
+      "trinca (crack)": {
+        "n": 57,
+        "taxa_acerto": 0.5964912280701754
+      }
+    },
+    "k-NN imagem": {
+      "desgaste (fray)": {
+        "n": 32,
+        "taxa_acerto": 0.8125
+      },
+      "irregularidade (uneven)": {
+        "n": 103,
+        "taxa_acerto": 0.5145631067961165
+      },
+      "normal": {
+        "n": 392,
+        "taxa_acerto": 0.7117346938775511
+      },
+      "porosidade (blowhole)": {
+        "n": 115,
+        "taxa_acerto": 0.6521739130434783
+      },
+      "quebra (break)": {
+        "n": 85,
+        "taxa_acerto": 0.7294117647058823
+      },
+      "trinca (crack)": {
+        "n": 57,
+        "taxa_acerto": 0.6491228070175439
+      }
+    },
+    "Fusão (média)": {
+      "desgaste (fray)": {
+        "n": 32,
+        "taxa_acerto": 0.84375
+      },
+      "irregularidade (uneven)": {
+        "n": 103,
+        "taxa_acerto": 0.5436893203883495
+      },
+      "normal": {
+        "n": 392,
+        "taxa_acerto": 0.701530612244898
+      },
+      "porosidade (blowhole)": {
+        "n": 115,
+        "taxa_acerto": 0.782608695652174
+      },
+      "quebra (break)": {
+        "n": 85,
+        "taxa_acerto": 0.8235294117647058
+      },
+      "trinca (crack)": {
+        "n": 57,
+        "taxa_acerto": 0.8421052631578947
+      }
+    }
+  },
+  "segmentacao_dice": {
+    "candidatas": {
+      "porosidade (blowhole)": {
+        "dice": 0.31225557409542015,
+        "iou": 0.22442428488745544,
+        "n": 115
+      },
+      "trinca (crack)": {
+        "dice": 0.15389049156883028,
+        "iou": 0.08742346305234051,
+        "n": 57
+      },
+      "quebra (break)": {
+        "dice": 0.18088194326925305,
+        "iou": 0.11175151086891609,
+        "n": 85
+      },
+      "desgaste (fray)": {
+        "dice": 0.17950057514392326,
+        "iou": 0.10171655759708709,
+        "n": 32
+      },
+      "irregularidade (uneven)": {
+        "dice": 0.023849308366146082,
+        "iou": 0.012822753449868917,
+        "n": 97
+      }
+    },
+    "aceitas_knn": {
+      "porosidade (blowhole)": {
+        "dice": 0.5181142936883507,
+        "iou": 0.42674080622906113,
+        "n": 115
+      },
+      "trinca (crack)": {
+        "dice": 0.22477184739013803,
+        "iou": 0.15179685200726722,
+        "n": 57
+      },
+      "quebra (break)": {
+        "dice": 0.17595728329177712,
+        "iou": 0.11680223501404044,
+        "n": 85
+      },
+      "desgaste (fray)": {
+        "dice": 0.15081080852766476,
+        "iou": 0.09114446150747586,
+        "n": 32
+      },
+      "irregularidade (uneven)": {
+        "dice": 0.013327265284777626,
+        "iou": 0.007511918385396315,
+        "n": 97
+      }
+    }
+  },
+  "grade_knn_imagem": {
+    "10carac_k3": 0.6995099698042482,
+    "10carac_k5": 0.7005902488546439,
+    "10carac_k9": 0.6990023688046647,
+    "10carac_k15": 0.6946291909620992,
+    "10carac_k31": 0.7243336109954186,
+    "20carac_k3": 0.6977366201582673,
+    "20carac_k5": 0.7068246303623491,
+    "20carac_k9": 0.7234778477717618,
+    "20carac_k15": 0.7322144418992087,
+    "20carac_k31": 0.7277403946272387,
+    "30carac_k3": 0.7305875156184922,
+    "30carac_k5": 0.746765670553936,
+    "30carac_k9": 0.7447547896709704,
+    "30carac_k15": 0.7372091055810078,
+    "30carac_k31": 0.7333532902957101,
+    "49carac_k3": 0.6937376353602664,
+    "49carac_k5": 0.715313931695127,
+    "49carac_k9": 0.7197131403581842,
+    "49carac_k15": 0.710065467513536,
+    "49carac_k31": 0.7120958715118699
+  },
+  "grade_knn_regioes": {
+    "k9": 0.7460758538109121,
+    "k15": 0.7598884579341941,
+    "k31": 0.7942068408996252,
+    "k51": 0.7986093034152437,
+    "k101": 0.7884995835068721
+  },
+  "fisher_imagem": {
+    "seg_escore_max": 0.28276077756801815,
+    "seg_contraste_max": 0.21765852761305263,
+    "seg_grad_borda_maior": 0.20152295280988777,
+    "seg_area_max": 0.17951827042176058,
+    "seg_fracao_area": 0.16168364245467487,
+    "lbp_h1": 0.0541276294757146,
+    "lbp_h7": 0.04947370622323991,
+    "res_variancia": 0.04903261152434566,
+    "res_escuridao_p99": 0.04096079561526229,
+    "res_media": 0.03829317322616358,
+    "esp_entropia": 0.03752555247136745,
+    "res_desvio": 0.03541881128434992,
+    "int_entropia": 0.027930382815179493,
+    "esp_energia_media": 0.027445998165990797,
+    "esp_energia_baixa": 0.02704716649910783,
+    "res_escuridao_p999": 0.023797852393504817,
+    "int_desvio": 0.01900209622679212,
+    "int_variancia": 0.018586178619264305,
+    "esp_energia_alta": 0.017608918839665966,
+    "int_assimetria": 0.012645766556160606,
+    "glcm_correlacao": 0.011949670164420247,
+    "borda_densidade": 0.01183707986293546,
+    "glcm_contraste": 0.011663686504461116,
+    "int_media": 0.011026789395664349,
+    "borda_mag_desvio": 0.008102290777975162,
+    "res_entropia": 0.0074537716406788725,
+    "borda_coerencia": 0.007180142138712172,
+    "lbp_h3": 0.007061748176585674,
+    "lbp_h8": 0.006039026309828219,
+    "glcm_entropia": 0.005648001117513845,
+    "glcm_homogeneidade": 0.005354096329228404,
+    "borda_mag_p99": 0.0043923911450321415,
+    "res_curtose": 0.004148497054678647,
+    "lbp_h5": 0.004021789207524801,
+    "glcm_energia": 0.003659240230642254,
+    "esp_anisotropia": 0.0035674544125487494,
+    "lbp_entropia": 0.0033858684131719387,
+    "lbp_h0": 0.0031717855098991423,
+    "int_curtose": 0.002282044491202602,
+    "seg_n_regioes": 0.0014285770506763833,
+    "lbp_h4": 0.0008843520415831754,
+    "lbp_h2": 0.000806184905858007,
+    "borda_mag_media": 0.0006920616778858943,
+    "res_assimetria": 0.00040921470950696975,
+    "lbp_energia": 0.0001920009823159753,
+    "seg_circ_maior": 0.00016681956447240986,
+    "lbp_nao_uniforme": 7.291126822223527e-05,
+    "seg_aspecto_maior": 2.571675454057838e-05,
+    "lbp_h6": 1.3265180806430768e-05
+  },
+  "fisher_regioes": {
+    "intensidade_media": 0.21955834631667515,
+    "log_area": 0.19901730898659215,
+    "contraste_max": 0.15679310793067436,
+    "grad_borda_rel": 0.12335247549558491,
+    "contraste_z": 0.12264889856692793,
+    "contraste": 0.11788968110992759,
+    "mag_gradiente_borda": 0.1066478767550763,
+    "log_razao_aspecto": 0.09156796481910198,
+    "densidade_bordas": 0.09055272566303967,
+    "perimetro_norm": 0.08855931924714427,
+    "anel_desvio": 0.07946384072309443,
+    "circularidade": 0.07863720975312888,
+    "laplaciano_rel": 0.06879065633414888,
+    "contraste_rel": 0.046033281619008395,
+    "excentricidade": 0.04216065702314349,
+    "intensidade_desvio": 0.037693108895024204,
+    "solidez_bbox": 0.030566704030511125,
+    "orientacao_vertical": 0.016995441259201827,
+    "dist_borda": 0.0070005824223276555
+  }
+}

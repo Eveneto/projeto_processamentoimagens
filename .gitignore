@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Base Magnetic Tile (clonada conforme o README) e bases próprias
+data/
+
+# Cache da extração e do modelo (regerados por "python main.py avaliar")
+resultados/*.pkl
+
+# Arquivos soltos de experimento
+tmp/
+*.log
+
+# Sistema e editores
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/
